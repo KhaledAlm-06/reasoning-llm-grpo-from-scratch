@@ -6,7 +6,7 @@ Pure-Python implementation of core reasoning LLM concepts: structured `<think>..
 - [x] Problem definition (`MathProblem`) and rule-based `<think>`/`<answer>` verifier (`verify_rollout`)
 - [x] Factorized reasoning policy (`ReasoningPolicy`)
 - [x] Inference-time scaling (`self_consistency_solve`)
-- [ ] GRPO RL trainer (`train_grpo`)
+- [x] GRPO RL trainer (`train_grpo`)
 - [ ] Knowledge distillation (`distill_student`)
 
 ## Quick Start
