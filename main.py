@@ -1,10 +1,11 @@
-"""Demo runner for reasoning policy rollouts, self-consistency, and GRPO training."""
+"""Demo runner for reasoning policy rollouts, self-consistency, GRPO, and distillation."""
 
 from __future__ import annotations
 
 import sys
 from typing import List, Tuple
 
+from reasoning.distillation import distill_student
 from reasoning.grpo import train_grpo
 from reasoning.inference import self_consistency_solve
 from reasoning.policy import ReasoningPolicy
@@ -62,7 +63,13 @@ def main() -> None:
     )
     grpo_acc, grpo_rew = evaluate_greedy(trained_policy, problems)
 
-    sample_trace, _, _ = trained_policy.rollout(problems[0], greedy=True)
+    student_policy = ReasoningPolicy(prior_cot_logit=-1.0, prior_acc_bias=0.0, seed=7)
+    final_kl = distill_student(
+        trained_policy, student_policy, problems, epochs=50, lr=0.45
+    )
+    student_acc, student_rew = evaluate_greedy(student_policy, problems)
+
+    sample_trace, _, _ = student_policy.rollout(problems[0], greedy=True)
     print("Base Greedy:", f"acc={greedy_acc_before:.2f}, reward={greedy_rew_before:.3f}")
     print("Self-Consistency (N=15):", f"acc={sc_acc:.2f}")
     print(
@@ -70,7 +77,11 @@ def main() -> None:
         f"epoch {len(reward_hist)} = {reward_hist[-1]:.3f}"
     )
     print("GRPO Greedy:", f"acc={grpo_acc:.2f}, reward={grpo_rew:.3f}")
-    print(f"Sample Trace ({problems[0].prompt}): {sample_trace}")
+    print(
+        "Distilled Student:",
+        f"acc={student_acc:.2f}, reward={student_rew:.3f}, KL={final_kl:.5f}",
+    )
+    print(f"Sample Student Trace ({problems[0].prompt}): {sample_trace}")
 
 
 if __name__ == "__main__":
