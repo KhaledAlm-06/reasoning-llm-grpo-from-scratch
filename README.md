@@ -1,6 +1,18 @@
 # A Reasoning Model (LLM with Inference-Time Scaling, GRPO, and Distillation)
 
+- **Category:** AI Model
+- **Language:** Python (Standard Library only)
+- **Built from:** [Build Your Own X](https://github.com/codecrafters-io/build-your-own-x) ([Build your own AI Model](https://github.com/codecrafters-io/build-your-own-x#build-your-own-ai-model))
+- **Specific Repo:** [rasbt/reasoning-from-scratch](https://github.com/rasbt/reasoning-from-scratch) by Sebastian Raschka
+
 A zero-dependency, pure-Python implementation of modern reasoning model pipelines, inspired by Sebastian Raschka's [`reasoning-from-scratch`](https://github.com/rasbt/reasoning-from-scratch). It demonstrates structured Chain-of-Thought rollouts, deterministic rule-based verification, inference-time scaling via self-consistency, Group Relative Policy Optimization (GRPO), and teacher-to-student knowledge distillation.
+
+## What I Learned
+
+- Why verifiable domains like arithmetic allow deterministic scoring of structured `<think>...</think><answer>...</answer>` rollouts without training a separate reward model.
+- How inference-time scaling through format-weighted self-consistency majority voting lifts baseline accuracy before touching any model weights.
+- How Group Relative Policy Optimization (GRPO) removes the separate critic network by normalizing rewards across a group of sampled rollouts per prompt, using clipped policy ratios and a KL penalty against a frozen reference policy to keep training stable.
+- How temperature-scaled KL distillation transfers structured reasoning habits from an RL-aligned teacher policy into a student policy.
 
 ## Architecture & Key Components
 
